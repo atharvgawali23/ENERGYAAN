@@ -24,7 +24,11 @@ function LoginForm({ onLogin }) {
         alert(payload?.message || data.message || data.msg || 'Something went wrong');
       }
     } catch (err) {
-      alert('Network error: ' + err.message);
+      alert(
+        'Network error: ' +
+        err.message +
+        '. Please make sure the backend is running on http://localhost:5000.'
+      );
     } finally {
       setLoading(false);
     }
@@ -43,7 +47,7 @@ function LoginForm({ onLogin }) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-200">Username</label>
+          <label className="mb-2 block text-sm font-medium text-slate-200">Username or Email</label>
           <input
             type="text"
             value={username}

@@ -58,10 +58,14 @@ class UserService:
             db.session.add(new_user)
             db.session.commit()
 
+            access_token = create_access_token(identity=new_user.username)
+
             logger.info(f"User registered successfully: {username}")
             return True, {
                 "message": "User registered successfully",
                 "username": username,
+                "user_id": new_user.id,
+                "access_token": access_token,
             }
 
         except Exception as e:

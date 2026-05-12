@@ -160,17 +160,19 @@ def validate_user_credentials(data: Dict[str, Any]) -> Tuple[bool, Dict[str, str
     username = str(data.get("username", ""))
     password = str(data.get("password", ""))
 
-    # Validate username
+    # Validate username or email
     if len(username) < 3:
         errors["username"] = "Username must be at least 3 characters long"
 
     if len(username) > 50:
         errors["username"] = "Username must not exceed 50 characters"
 
-    # Username should only contain alphanumeric characters and underscores
-    if not re.match(r"^[a-zA-Z0-9_]+$", username):
+    username_pattern = r"^[a-zA-Z0-9_]+$"
+    email_pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+
+    if not (re.match(username_pattern, username) or re.match(email_pattern, username)):
         errors["username"] = (
-            "Username can only contain alphanumeric characters and underscores"
+            "Username must be alphanumeric/underscore or a valid email address"
         )
 
     # Validate password for registration
