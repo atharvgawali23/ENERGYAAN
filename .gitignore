@@ -1,0 +1,82 @@
+﻿# Environment files
+.env
+.env.local
+.env.*.local
+
+# Backend
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv
+env/
+venv/
+ENV/
+
+# Logs (generated at runtime)
+logs/
+*.log
+*.log.*
+
+# Database files (local)
+*.db
+*.sqlite
+*.sqlite3
+
+# ML Models (large binary files)
+server/app/models/xgboost/*.pkl
+server/app/models/lstm/*.h5
+server/app/models/lstm/*.keras
+
+# Frontend
+node_modules/
+npm-debug.log
+yarn-error.log
+build/
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.VSCode-Insiders/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+instance/
+.pytest_cache/
+coverage/
+.coverage
+htmlcov/
+
+# Developer documentation (local reference only)
+QUICK_START_GUIDE.md
+REFACTORING_GUIDE.md
+VERIFICATION_CHECKLIST.md
+FILE_MANIFEST.txt
+
+# Test/Build artifacts
+dist/
+build/
+*.egg-info/

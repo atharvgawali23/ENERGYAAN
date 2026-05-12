@@ -1,0 +1,11 @@
+{
+  "name": "energyaan",
+  "version": "1.0.0",
+  "description": "EnerGyaan - Energy Prediction & Analytics Platform",
+  "main": "index.js",
+  "dependencies": {
+    "jwt-decode": "^4.0.0",
+    "react-toastify": "^11.0.5",
+    "recharts": "^2.15.3"
+  }
+}
